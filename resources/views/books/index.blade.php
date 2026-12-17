@@ -205,11 +205,69 @@
                 </div>
 
                 <span class="badge bg-success fs-6 mt-3 mt-md-0">
-                    {{ $books->count() }} Books Available in Catalogue
+                    {{ $books->total() }} Books Found
                 </span>
 
             </div>
 
+<!-- Search and Category Filter -->
+<form action="{{ route('books.index') }}"
+      method="GET"
+      class="bg-white p-3 rounded-3 border mb-4">
+
+    <div class="row g-3 align-items-end">
+
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">
+                Search Books
+            </label>
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by title or author..."
+                value="{{ request('search') }}"
+            >
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">
+                Select Category
+            </label>
+
+            <select name="category_id" class="form-select">
+
+                <option value="">All Categories</option>
+
+                @foreach($categories as $category)
+                    <option
+                        value="{{ $category->id }}"
+                        @selected(request('category_id') == $category->id)
+                    >
+                        {{ $category->name }}
+                    </option>
+                @endforeach
+
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex gap-2">
+
+            <button type="submit" class="btn btn-success flex-grow-1">
+                Search
+            </button>
+
+            <a href="{{ route('books.index') }}"
+               class="btn btn-outline-secondary">
+                Reset
+            </a>
+
+        </div>
+
+    </div>
+
+</form>
 
             <div class="row g-4">
 
@@ -289,6 +347,10 @@
 
                 @endforelse
 
+            </div>
+
+            <div class="mt-4 d-flex justify-content-center">
+            {{ $books->links('pagination::bootstrap-5') }}
             </div>
 
         </div>
