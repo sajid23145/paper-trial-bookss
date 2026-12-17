@@ -1,66 +1,217 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Paper Trail Books
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+An online bookstore catalogue application built with Laravel, PHP, SQLite, Eloquent ORM and Bootstrap.
 
-## About Laravel
+## Project Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Paper Trail Books is a bookstore web application developed as part of an internship project.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The application currently provides a database-driven book catalogue where users can browse books and view their titles, authors, categories, prices and available stock.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Important:** All books, categories and customers included in this project are generated sample data. They are fictional demonstration records and are not connected to Paper Trail Books' real business records, customers, inventory or systems.
 
-## Learning Laravel
+## Technologies Used
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.2+
+- Laravel
+- SQLite
+- Composer
+- Eloquent ORM
+- Blade Templates
+- Bootstrap 5
+- Git and GitHub
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Features
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Database migrations for categories, books and customers.
+- Eloquent models and relationships.
+- Seeders for generating realistic sample data.
+- 10 sample book categories.
+- 50 sample books.
+- 20 sample customers.
+- Responsive book catalogue page.
+- Book title, author, category, price and stock display.
+- SQLite database configuration.
 
-## Laravel Sponsors
+## Database Structure
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Categories
 
-### Premium Partners
+- id
+- name
+- description
+- created_at
+- updated_at
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### Books
 
-## Contributing
+- id
+- category_id
+- title
+- author
+- price
+- stock
+- created_at
+- updated_at
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Customers
 
-## Code of Conduct
+- id
+- name
+- email
+- phone
+- address
+- created_at
+- updated_at
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Installation and Setup
 
-## Security Vulnerabilities
+### 1. Clone the repository
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-## License
+### 2. Open the project directory
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cd paper-trail-books
+```
+
+### 3. Install dependencies
+
+```bash
+composer install
+```
+
+### 4. Create the environment file
+
+```bash
+cp .env.example .env
+```
+
+On Windows CMD, you can use:
+
+```cmd
+copy .env.example .env
+```
+
+### 5. Generate application key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Configure SQLite
+
+In your `.env` file, set:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+Create an empty SQLite database file if it does not exist:
+
+```bash
+touch database/database.sqlite
+```
+
+On Windows CMD:
+
+```cmd
+type nul > database\database.sqlite
+```
+
+### 7. Run migrations and seeders
+
+```bash
+php artisan migrate --seed
+```
+
+This creates the database tables and inserts generated sample records.
+
+### 8. Start the development server
+
+```bash
+php artisan serve
+```
+
+Open the application:
+
+http://127.0.0.1:8000
+
+## Sample Data
+
+| Data | Records |
+|---|---:|
+| Categories | 10 |
+| Books | 50 |
+| Customers | 20 |
+
+All sample records are generated for development and demonstration purposes only.
+
+## Project Structure
+
+```text
+app/
+  Http/Controllers/
+    BookController.php
+  Models/
+    Category.php
+    Book.php
+    Customer.php
+
+database/
+  migrations/
+  seeders/
+    CategorySeeder.php
+    BookSeeder.php
+    CustomerSeeder.php
+    DatabaseSeeder.php
+
+resources/
+  views/
+    books/
+      index.blade.php
+
+routes/
+  web.php
+
+README.md
+```
+
+## Verification
+
+To verify that the database contains the expected sample records, run:
+
+```bash
+php artisan tinker
+```
+
+Then execute:
+
+```php
+\App\Models\Category::count();
+\App\Models\Book::count();
+\App\Models\Customer::count();
+```
+
+Expected results:
+
+- Categories: 10
+- Books: 50
+- Customers: 20
+
+## Current Project Scope
+
+This is Task 1 of the Paper Trail Books internship project.
+
+The current version focuses on database setup, sample catalogue generation and displaying books through a Blade page.
+
+Cart functionality, customer ordering, staff authentication, order tracking, reporting and deployment are planned for subsequent tasks.
+
+## Developer
+
+Muhammad Sajid Hussain Khan
+
+Laravel Development Intern
