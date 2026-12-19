@@ -148,6 +148,16 @@
 
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+    <a class="nav-link" href="{{ route('cart.index') }}">
+        🛒 Cart
+        <span class="badge bg-success">
+            {{ array_sum(session('cart', [])) }}
+        </span>
+    </a>
+</li>
+
                     <li class="nav-item">
                         <a class="nav-link active"
                            href="{{ route('books.index') }}">
@@ -330,6 +340,23 @@
                                     </small>
 
                                 </div>
+
+<form action="{{ route('cart.add', $book) }}" method="POST">
+    @csrf
+
+    <input type="hidden" name="quantity" value="1">
+
+    <button type="submit"
+            class="btn btn-success w-100 mt-3"
+            @disabled($book->stock < 1)>
+        @if($book->stock > 0)
+            Add to Cart
+        @else
+            Out of Stock
+        @endif
+    </button>
+</form>
+
 
                             </div>
 
