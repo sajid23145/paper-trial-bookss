@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -24,3 +25,12 @@ Route::delete('/cart/remove/{book}', [CartController::class, 'remove'])
 
 Route::delete('/cart/clear', [CartController::class, 'clear'])
     ->name('cart.clear');
+
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+    ->name('checkout.index');
+
+Route::post('/checkout', [CheckoutController::class, 'placeOrder'])
+    ->name('checkout.place');
+
+Route::get('/order-confirmation/{order}', [CheckoutController::class, 'confirmation'])
+    ->name('checkout.confirmation');

@@ -295,12 +295,9 @@
                             Continue Shopping
                         </a>
 
-                        <button type="button"
-                                class="btn btn-success w-100"
-                                disabled>
-                            Checkout – Coming Next
-                        </button>
-
+                        <a href="{{ route('checkout.index') }}" class="btn btn-success w-100">
+    Proceed to Checkout
+</a>
                         <small class="text-muted d-block mt-3 text-center">
                             Checkout will be available in the next implementation step.
                         </small>
