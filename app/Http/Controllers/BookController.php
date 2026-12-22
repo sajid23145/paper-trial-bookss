@@ -14,9 +14,9 @@ class BookController extends Controller
             'search' => ['nullable', 'string', 'max:100'],
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
         ]);
-        $query = Book::with('category')
-            ->latest();
-
+    $query = Book::with('category')
+    ->where('status', 'available')
+    ->latest();
          // Search by book title or author
         if (!empty($validated['search'])) {
             $search = $validated['search'];

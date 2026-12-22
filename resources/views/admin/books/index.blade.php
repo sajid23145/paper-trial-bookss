@@ -51,6 +51,7 @@
                             <th>Category</th>
                             <th>Price</th>
                             <th>Stock</th>
+                            <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -64,8 +65,33 @@
                                 <td>{{ $book->category?->name ?? 'No Category' }}</td>
                                 <td>Rs. {{ number_format((float) $book->price, 2) }}</td>
                                 <td>{{ $book->stock }}</td>
+                                <td>
+    @if($book->status === 'available')
+        <span class="badge bg-success">Available</span>
+    @else
+        <span class="badge bg-secondary">Hidden</span>
+    @endif
+</td>
 
                                 <td>
+                                    <form action="{{ route('admin.books.toggle-status', $book) }}"
+      method="POST"
+      class="d-inline">
+
+    @csrf
+    @method('PATCH')
+
+    @if($book->status === 'available')
+        <button type="submit" class="btn btn-sm btn-warning">
+            Hide
+        </button>
+    @else
+        <button type="submit" class="btn btn-sm btn-success">
+            Unhide
+        </button>
+    @endif
+
+</form>
                                     <a href="{{ route('admin.books.edit', $book) }}"
                                        class="btn btn-sm btn-primary">
                                         Edit

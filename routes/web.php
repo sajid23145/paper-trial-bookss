@@ -79,6 +79,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
     Route::post('/books', [BookManagementController::class, 'store'])->name('books.store');
     Route::get('/books/{book}/edit', [BookManagementController::class, 'edit'])->name('books.edit');
     Route::put('/books/{book}', [BookManagementController::class, 'update'])->name('books.update');
+    Route::patch('/books/{book}/toggle-status',
+    [BookManagementController::class, 'toggleStatus']
+)->name('books.toggle-status');
 });
 
 Route::delete('/admin/books/{book}', [BookManagementController::class, 'destroy'])

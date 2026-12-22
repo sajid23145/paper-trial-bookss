@@ -67,6 +67,16 @@ class CheckoutController extends Controller
 
         $cart = $request->session()->get('cart', []);
 
+$unavailableBooks = Book::whereIn('id', array_keys($cart))
+    ->where('status', '!=', 'available')
+    ->pluck('title');
+
+if ($unavailableBooks->isNotEmpty()) {
+    return redirect()
+        ->route('cart.index')
+        ->with('error', 'Some books in your cart are no longer available. Please update your cart.');
+}
+
         if (empty($cart)) {
             return redirect()->route('cart.index')
                 ->with('error', 'Your shopping cart is empty.');

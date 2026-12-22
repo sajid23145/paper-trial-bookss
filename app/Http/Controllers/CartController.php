@@ -43,6 +43,9 @@ class CartController extends Controller
 
     public function add(Request $request, Book $book)
     {
+        $query = Book::with('category')
+    ->where('status', 'available')
+    ->latest();
         $validated = $request->validate([
             'quantity' => ['required', 'integer', 'min:1', 'max:100'],
         ]);
