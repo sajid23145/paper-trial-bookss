@@ -65,6 +65,12 @@
         Manage categories
     </a>
 @endif
+@if(auth()->user()->isAdmin() || auth()->user()->isStaff())
+    <a href="{{ route('admin.orders.index') }}" class="btn btn-primary">
+    Manage Orders
+</a>
+@endif
+
         @if(auth()->user()->isAdmin())
     <a href="{{ route('admin.staff.index') }}"
        class="btn btn-success mt-3">

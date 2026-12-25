@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\Admin\BookManagementController;
 use App\Http\Controllers\Admin\CategoryManagementController;
+use App\Http\Controllers\Admin\OrderManagementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\StaffController;
+use App\Http\Controllers\TrackOrderController;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -82,6 +84,15 @@ Route::post('/logout', [AuthController::class, 'logout'])
     Route::patch('/books/{book}/toggle-status',
     [BookManagementController::class, 'toggleStatus']
 )->name('books.toggle-status');
+// Order Management Routes
+Route::get('/orders', [OrderManagementController::class, 'index'])
+    ->name('orders.index');
+
+Route::get('/orders/{order}', [OrderManagementController::class, 'show'])
+    ->name('orders.show');
+
+Route::patch('/orders/{order}/status', [OrderManagementController::class, 'updateStatus'])
+    ->name('orders.update-status');
 });
 
 Route::delete('/admin/books/{book}', [BookManagementController::class, 'destroy'])
@@ -111,3 +122,9 @@ Route::delete('/admin/books/{book}', [BookManagementController::class, 'destroy'
 Route::delete('/admin/categories/{category}', [CategoryManagementController::class, 'destroy'])
     ->middleware(['auth', 'role:admin'])
     ->name('admin.categories.destroy');
+
+Route::get('/track-order', [TrackOrderController::class, 'index'])
+    ->name('orders.track');
+
+Route::post('/track-order', [TrackOrderController::class, 'track'])
+    ->name('orders.track.search');
